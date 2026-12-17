@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/mulish";
+
+@theme {
+  --font-sans: "Mulish Variable", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond Variable", Georgia, serif;
+  --color-page: oklch(97.5% 0.012 50);
+  --color-ink: oklch(25% 0.06 350);
+  --color-muted: oklch(48% 0.045 350);
+  --color-line: oklch(89% 0.025 20);
+  --color-plum: oklch(37% 0.13 355);
+  --color-rose: oklch(82% 0.08 15);
+  --color-gold: oklch(76% 0.11 75);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+body { background: var(--color-page); color: var(--color-ink); }
+
+@utility wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility label { @apply grid gap-1 text-sm font-bold; }
+@utility field { @apply min-h-11 w-full rounded-xl border border-line bg-white px-3 text-base font-normal text-ink; }
+@utility title { @apply font-display text-4xl font-bold md:text-5xl; }
+
+@keyframes rise { from { opacity: 0; translate: 0 1.5rem; } }
+.rise { animation: rise 0.8s ease both; }
+
+@layer components {
+  .btn { display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 999px; border: 1.5px solid var(--color-plum); color: var(--color-plum); padding: 0 1.3rem; font-weight: 800;
+    transition: transform 0.2s ease, background 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { cursor: default; opacity: 0.5; transform: none; }
+  .btn-solid { background: var(--color-plum); color: white; }
+}
+
+:focus-visible { outline: 3px solid var(--color-plum); outline-offset: 2px; }

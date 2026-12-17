@@ -1,0 +1,39 @@
+// Everything to change before showing this demo to a salon.
+export const PLACE = {
+  name: "Nikhaar",
+  tagline: "Beauty salon in Bokaro Steel City",
+  // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
+  phone: "",
+  address: "Sector 4, Bokaro Steel City, Jharkhand (sample address)",
+  mapQuery: "Sector 4, Bokaro Steel City",
+  opens: "10:00",
+  closes: "20:00",
+  hoursText: "Every day, 10 am to 8 pm",
+  // Sample prices in rupees and time in minutes.
+  services: [
+    { section: "Hair", items: [
+      { name: "Haircut and blow dry", price: 350, mins: 45 },
+      { name: "Hair spa", price: 700, mins: 60 },
+      { name: "Global hair colour", price: 1800, mins: 120 },
+      { name: "Smoothening", price: 3500, mins: 180 },
+    ] },
+    { section: "Skin", items: [
+      { name: "Clean up", price: 400, mins: 30 },
+      { name: "Fruit facial", price: 800, mins: 60 },
+      { name: "De-tan pack", price: 450, mins: 30 },
+    ] },
+    { section: "Hands and feet", items: [
+      { name: "Manicure", price: 400, mins: 40 },
+      { name: "Pedicure", price: 550, mins: 50 },
+      { name: "Threading (eyebrows)", price: 50, mins: 10 },
+      { name: "Full arm waxing", price: 300, mins: 30 },
+    ] },
+  ],
+  bridal: [
+    { name: "Engagement glow", price: 3500, includes: ["Party make-up", "Hair styling", "Fruit facial"] },
+    { name: "Bride on the day", price: 9000, includes: ["HD bridal make-up", "Hair styling and draping", "Manicure and pedicure"] },
+    { name: "Full wedding week", price: 16000, includes: ["Everything in Bride on the day", "Mehendi and sangeet looks", "Skin and hair care sessions"] },
+  ],
+};
+
+export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };
