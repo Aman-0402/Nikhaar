@@ -3,6 +3,7 @@ import { Check, Clock, MapPin, MessageCircle, Phone, Plus, Sparkles } from "luci
 import { bookingMessage, chosenServices, duration, totals, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
+import { Band, Faq, Steps } from "./sections";
 
 type Service = { name: string; price: number; mins: number };
 
@@ -29,12 +30,14 @@ export default function App() {
       <div className="progress bg-plum" aria-hidden />
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. Name, address, services and prices are placeholders.</p>
 
-      <header className="wrap flex items-center justify-between gap-3 py-4">
+      <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
+        <div className="wrap flex items-center justify-between gap-3 py-3">
         <a href="#top" className="font-display text-3xl font-bold text-plum">{PLACE.name}</a>
         <nav className="hidden gap-6 font-bold md:flex">
           <a href="#services">Services</a><a href="#bridal">Bridal</a><a href="#visit">Visit</a>
         </nav>
         <a className="btn btn-solid" href="#book">Book{lines.length > 0 && ` (${lines.length})`}</a>
+        </div>
       </header>
 
       <section id="top" className="hero-photo flex min-h-[78svh] items-center py-14 [--shade:linear-gradient(90deg,var(--color-page)_20%,color-mix(in_oklab,var(--color-page)_72%,transparent)_60%,transparent)]">
@@ -128,12 +131,16 @@ export default function App() {
           </div>
         </section>
 
+        <Steps title="How booking works" steps={[["Pick services","Add what you want. Price and time add up as you go."],["Send on WhatsApp","Choose a date and time and send the request in one tap."],["Get confirmation","The salon replies to confirm your slot."]]} />
+        <Faq items={[["Do I pay online?","No. You pay at the salon after your visit."],["Is my slot fixed once I send?","It is a request. It is fixed when the salon confirms on WhatsApp."],["Can I change the services later?","Yes. Reply on the same WhatsApp chat."],["Are these real prices?","No. This is a sample website with placeholder prices."]]} />
+
         <section id="visit" className="wrap py-14">
           <h2 className="title" data-reveal>Visit us</h2>
           <p className="mt-3 text-lg">{PLACE.hoursText}</p>
           <p className="text-muted">{PLACE.address}</p>
           <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
         </section>
+        <Band image="s1" title="Ready for your glow?"><a href="#services">Choose services</a></Band>
       </main>
 
       <footer className="bg-ink pb-24 pt-6 text-sm text-white/80 md:pb-6">
