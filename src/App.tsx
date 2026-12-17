@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Check, Clock, MapPin, MessageCircle, Phone, Plus, Sparkles } from "lucide-react";
 import { bookingMessage, chosenServices, duration, totals, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
+import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 
 type Service = { name: string; price: number; mins: number };
 
@@ -10,6 +11,7 @@ const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`
 const send = (text: string) => window.open(whatsappUrl(PLACE.phone, text), "_blank", "noopener");
 
 export default function App() {
+  useFx();
   const [names, setNames] = useState<string[]>([]);
   const lines = chosenServices(PLACE.services, names) as Service[];
   const total = totals(lines);
@@ -24,6 +26,7 @@ export default function App() {
 
   return (
     <>
+      <div className="progress bg-plum" aria-hidden />
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. Name, address, services and prices are placeholders.</p>
 
       <header className="wrap flex items-center justify-between gap-3 py-4">
@@ -34,31 +37,32 @@ export default function App() {
         <a className="btn btn-solid" href="#book">Book{lines.length > 0 && ` (${lines.length})`}</a>
       </header>
 
-      <section id="top" className="wrap grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[3fr_2fr]">
-        <div className="rise">
+      <section id="top" className="hero-photo flex min-h-[78svh] items-center py-14 [--shade:linear-gradient(90deg,var(--color-page)_20%,color-mix(in_oklab,var(--color-page)_72%,transparent)_60%,transparent)]">
+        <img src={photo("hero")} alt="" fetchPriority="high" />
+        <div className="wrap">
+        <div className="max-w-3xl">
           <p className="flex items-center gap-2 font-bold uppercase tracking-widest text-plum"><Sparkles size={18} aria-hidden />{PLACE.tagline}</p>
           <h1 className="mt-4 font-display text-6xl font-bold leading-[0.95] text-balance md:text-8xl">
-            Your glow, <em className="text-plum">your time.</em>
+            <Words text="Your glow," /> <em className="text-plum"><Words text="your time." from={2} /></em>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">Pick your services, see the price and time, and send your appointment on WhatsApp.</p>
+          <p className="mt-5 max-w-xl text-lg text-ink">Pick your services, see the price and time, and send your appointment on WhatsApp.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn-solid" href="#services">Choose services</a>
             <a className="btn" href="#bridal">Bridal packages</a>
           </div>
         </div>
-        <div aria-hidden className="rise relative mx-auto hidden aspect-[3/4] w-full max-w-sm rounded-t-full rounded-b-3xl bg-linear-to-b from-rose to-plum p-3 lg:block">
-          <div className="grid h-full place-items-center rounded-t-full rounded-b-2xl border-2 border-gold">
-            <span className="font-display text-[9rem] font-bold italic text-white/90">N</span>
-          </div>
         </div>
       </section>
+
+      <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 
       <main>
         <section id="services" className="wrap grid items-start gap-10 py-12 lg:grid-cols-[3fr_2fr]">
           <div>
-            <h2 className="title">Services and prices</h2>
+            <h2 className="title" data-reveal>Services and prices</h2>
             {PLACE.services.map((group) => (
-              <div key={group.section} className="mt-8">
+              <div key={group.section} className="mt-8" data-reveal="left">
+                <Pic name={group.section === "Hair" ? "hair" : group.section === "Skin" ? "skin" : "hands"} alt="" className="zoom mb-4 aspect-[21/7] rounded-3xl" />
                 <h3 className="border-b border-plum pb-2 font-display text-2xl font-bold text-plum">{group.section}</h3>
                 <ul>
                   {group.items.map((i) => {
@@ -107,10 +111,11 @@ export default function App() {
 
         <section id="bridal" className="bg-plum py-14 text-white">
           <div className="wrap">
-            <h2 className="title">Bridal packages</h2>
+            <h2 className="title" data-reveal>Bridal packages</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {PLACE.bridal.map((p) => (
-                <article key={p.name} className="grid content-start gap-3 rounded-t-[4rem] rounded-b-3xl bg-white p-6 pt-10 text-ink transition-transform hover:-translate-y-2">
+                <article key={p.name} data-reveal data-tilt className="grid content-start gap-3 rounded-t-[4rem] rounded-b-3xl bg-white p-6 pt-6 text-ink">
+                  <Pic name={`bridal${PLACE.bridal.indexOf(p) + 1}`} alt="" className="zoom mx-auto aspect-square w-3/4 max-w-72 rounded-t-full rounded-b-2xl" />
                   <h3 className="font-display text-3xl font-bold">{p.name}</h3>
                   <p className="text-2xl font-extrabold text-plum">Rs {p.price.toLocaleString("en-IN")}</p>
                   <ul className="grid gap-2">
@@ -124,7 +129,7 @@ export default function App() {
         </section>
 
         <section id="visit" className="wrap py-14">
-          <h2 className="title">Visit us</h2>
+          <h2 className="title" data-reveal>Visit us</h2>
           <p className="mt-3 text-lg">{PLACE.hoursText}</p>
           <p className="text-muted">{PLACE.address}</p>
           <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
