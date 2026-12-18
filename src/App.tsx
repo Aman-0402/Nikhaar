@@ -5,6 +5,8 @@ import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
+import { Marquee, Stats, useFlair } from "./flair";
+import { GlowQuiz, STATS, WORDS } from "./extras";
 import { wants3D } from "./wants3d";
 
 // Three.js is a separate file that only the visitors who get the 3D hero download.
@@ -20,8 +22,9 @@ const send = (text: string) => window.open(whatsappUrl(PLACE.phone, text), "_bla
 
 export default function App() {
   useFx();
+  useFlair();
   const [show3D] = useState(wants3D);
-  const [names, setNames] = useState<string[]>([]);
+  const [names, setNames] = useState<string[]>(() => (new URLSearchParams(location.search).get("pick") ?? "").split("|").filter((n) => PLACE.services.some((g) => g.items.some((i) => i.name === n))));
   const lines = chosenServices(PLACE.services, names) as Service[];
   const total = totals(lines);
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
@@ -101,6 +104,10 @@ export default function App() {
                 ))}
               </ul>
             </section>
+
+        <Stats items={STATS} />
+        <GlowQuiz />
+        <Marquee words={WORDS} />
 
         <Steps title="How booking works" steps={[["Pick services","Add what you want. Price and time add up as you go."],["Send on WhatsApp","Choose a date and time and send the request in one tap."],["Get confirmation","The salon replies to confirm your slot."]]} />
             <Band image="s1" title="Ready for your glow?"><a href={href("services/")}>Choose services</a></Band>
