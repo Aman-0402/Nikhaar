@@ -1,9 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { lazy, Suspense, useState, type FormEvent } from "react";
 import { Check, Clock, MapPin, MessageCircle, Phone, Plus, Sparkles } from "lucide-react";
 import { bookingMessage, chosenServices, duration, totals, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
+import { wants3D } from "./wants3d";
+
+// Three.js is a separate file that only the visitors who get the 3D hero download.
+const Hero3D = lazy(() => import("./Hero3D"));
 
 type Service = { name: string; price: number; mins: number };
 
@@ -13,6 +17,7 @@ const send = (text: string) => window.open(whatsappUrl(PLACE.phone, text), "_bla
 
 export default function App() {
   useFx();
+  const [show3D] = useState(wants3D);
   const [names, setNames] = useState<string[]>([]);
   const lines = chosenServices(PLACE.services, names) as Service[];
   const total = totals(lines);
@@ -27,7 +32,6 @@ export default function App() {
 
   return (
     <>
-      <div className="progress bg-plum" aria-hidden />
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. Name, address, services and prices are placeholders.</p>
 
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
@@ -42,7 +46,8 @@ export default function App() {
 
       <section id="top" className="hero-photo flex min-h-[78svh] items-center py-14 [--shade:linear-gradient(90deg,var(--color-page)_20%,color-mix(in_oklab,var(--color-page)_72%,transparent)_60%,transparent)]">
         <img src={photo("hero")} alt="" fetchPriority="high" />
-        <div className="wrap">
+        {show3D && <Suspense fallback={null}><Hero3D /></Suspense>}
+        <div className="wrap relative">
         <div className="max-w-3xl">
           <p className="flex items-center gap-2 font-bold uppercase tracking-widest text-plum"><Sparkles size={18} aria-hidden />{PLACE.tagline}</p>
           <h1 className="mt-4 font-display text-6xl font-bold leading-[0.95] text-balance md:text-8xl">
