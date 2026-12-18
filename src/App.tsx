@@ -4,6 +4,7 @@ import { bookingMessage, chosenServices, duration, totals, whatsappUrl } from ".
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
+import { href, page } from "./nav";
 import { wants3D } from "./wants3d";
 
 // Three.js is a separate file that only the visitors who get the 3D hero download.
@@ -13,6 +14,8 @@ type Service = { name: string; price: number; mins: number };
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
+const NAV = [["Home", ""], ["Services", "services/"], ["About", "about/"], ["Contact", "contact/"]] as const;
+const current = { home: "", main: "services/", about: "about/", contact: "contact/" }[page];
 const send = (text: string) => window.open(whatsappUrl(PLACE.phone, text), "_blank", "noopener");
 
 export default function App() {
@@ -30,21 +33,35 @@ export default function App() {
     if (lines.length) send(bookingMessage(PLACE.name, lines, v));
   };
 
+
+  const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
+    <section className="hero-photo flex min-h-[34svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_22%,color-mix(in_oklab,var(--color-page)_75%,transparent)_65%,transparent)]">
+      <img src={photo(image)} alt="" fetchPriority="high" />
+      <div className="wrap relative">
+        <h1 className="font-display text-5xl font-bold leading-tight text-balance md:text-7xl"><Words text={title} /></h1>
+        <p className="mt-3 max-w-xl text-lg text-ink">{text}</p>
+      </div>
+    </section>
+  );
+
   return (
     <>
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. Name, address, services and prices are placeholders.</p>
 
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
-        <a href="#top" className="font-display text-3xl font-bold text-plum">{PLACE.name}</a>
-        <nav className="hidden gap-6 font-bold md:flex">
-          <a href="#services">Services</a><a href="#bridal">Bridal</a><a href="#visit">Visit</a>
-        </nav>
-        <a className="btn btn-solid" href="#book">Book{lines.length > 0 && ` (${lines.length})`}</a>
+          <a href={href("")} className="font-display text-3xl font-bold text-plum">{PLACE.name}</a>
+          <nav aria-label="Pages" className="hidden gap-6 font-bold md:flex">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
+          </nav>
+          <a className="btn btn-solid" href={page === "main" ? "#book" : href("services/#book")}>Book{lines.length > 0 && ` (${lines.length})`}</a>
         </div>
       </header>
 
-      <section id="top" className="hero-photo flex min-h-[78svh] items-center py-14 [--shade:linear-gradient(90deg,var(--color-page)_20%,color-mix(in_oklab,var(--color-page)_72%,transparent)_60%,transparent)]">
+      <main>
+        {page === "home" && (
+          <>
+      <section className="hero-photo flex min-h-[78svh] items-center py-14 [--shade:linear-gradient(90deg,var(--color-page)_20%,color-mix(in_oklab,var(--color-page)_72%,transparent)_60%,transparent)]">
         <img src={photo("hero")} alt="" fetchPriority="high" />
         {show3D && <Suspense fallback={null}><Hero3D /></Suspense>}
         <div className="wrap relative">
@@ -55,17 +72,43 @@ export default function App() {
           </h1>
           <p className="mt-5 max-w-xl text-lg text-ink">Pick your services, see the price and time, and send your appointment on WhatsApp.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a className="btn btn-solid" href="#services">Choose services</a>
-            <a className="btn" href="#bridal">Bridal packages</a>
+            <a className="btn btn-solid" href={href("services/")}>Choose services</a>
+            <a className="btn" href={href("services/#bridal")}>Bridal packages</a>
           </div>
         </div>
         </div>
       </section>
 
-      <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+            <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 
-      <main>
-        <section id="services" className="wrap grid items-start gap-10 py-12 lg:grid-cols-[3fr_2fr]">
+            <section className="wrap py-14">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <h2 className="title" data-reveal>What we do</h2>
+                <a className="btn" href={href("services/")}>All services</a>
+              </div>
+              <ul className="mt-6 grid gap-5 md:grid-cols-3">
+                {PLACE.services.map((g) => (
+                  <li key={g.section} data-reveal data-tilt className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
+                    <Pic name={g.section === "Hair" ? "hair" : g.section === "Skin" ? "skin" : "hands"} alt="" className="zoom aspect-[4/3]" />
+                    <div className="p-5">
+                      <h3 className="font-display text-2xl font-bold text-plum">{g.section}</h3>
+                      <p className="mt-1 text-muted">{g.items.length} services, from Rs {Math.min(...g.items.map((i) => i.price))}</p>
+                      <a className="mt-3 inline-block font-bold underline" href={href("services/")}>See prices</a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+        <Steps title="How booking works" steps={[["Pick services","Add what you want. Price and time add up as you go."],["Send on WhatsApp","Choose a date and time and send the request in one tap."],["Get confirmation","The salon replies to confirm your slot."]]} />
+            <Band image="s1" title="Ready for your glow?"><a href={href("services/")}>Choose services</a></Band>
+          </>
+        )}
+
+        {page === "main" && (
+          <>
+            <Head title="Services and prices" text="Pick what you want. Price and time add up as you go." image="s2" />
+        <section className="wrap grid items-start gap-10 py-12 lg:grid-cols-[3fr_2fr]">
           <div>
             <h2 className="title" data-reveal>Services and prices</h2>
             {PLACE.services.map((group) => (
@@ -92,7 +135,7 @@ export default function App() {
             ))}
           </div>
 
-          <form id="book" onSubmit={book} className="grid scroll-mt-4 gap-4 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-4">
+          <form id="book" onSubmit={book} className="grid scroll-mt-20 gap-4 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-20">
             <h2 className="font-display text-3xl font-bold">Book appointment</h2>
             {lines.length === 0 ? (
               <p className="text-muted">Nothing chosen yet. Press + next to a service.</p>
@@ -135,30 +178,68 @@ export default function App() {
             </div>
           </div>
         </section>
+          </>
+        )}
 
-        <Steps title="How booking works" steps={[["Pick services","Add what you want. Price and time add up as you go."],["Send on WhatsApp","Choose a date and time and send the request in one tap."],["Get confirmation","The salon replies to confirm your slot."]]} />
+        {page === "about" && (
+          <>
+            <Head title="About the salon" text="A calm, clean place to take an hour for yourself." image="s3" />
+            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
+              <div data-reveal>
+                <h2 className="title">Care that fits your day</h2>
+                <p className="mt-4 text-lg text-muted">
+                  Nikhaar is a sample salon. Replace this with the owner's story: who works here, how long, and what clients love.
+                </p>
+                <p className="mt-3 text-lg text-muted">Everything on this page is placeholder text and stock photography.</p>
+              </div>
+              <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-3xl" />
+            </section>
         <Faq items={[["Do I pay online?","No. You pay at the salon after your visit."],["Is my slot fixed once I send?","It is a request. It is fixed when the salon confirms on WhatsApp."],["Can I change the services later?","Yes. Reply on the same WhatsApp chat."],["Are these real prices?","No. This is a sample website with placeholder prices."]]} />
+          </>
+        )}
 
-        <section id="visit" className="wrap py-14">
-          <h2 className="title" data-reveal>Visit us</h2>
-          <p className="mt-3 text-lg">{PLACE.hoursText}</p>
-          <p className="text-muted">{PLACE.address}</p>
-          <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
-        </section>
-        <Band image="s1" title="Ready for your glow?"><a href="#services">Choose services</a></Band>
+        {page === "contact" && (
+          <>
+            <Head title="Contact" text="Find the salon or ask a question on WhatsApp." image="s5" />
+            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Hours</h2>
+                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Address</h2>
+                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
+                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Ask us</h2>
+                <p className="mt-2 text-lg text-muted">Questions, bridal trials or group bookings.</p>
+                <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+              </div>
+            </section>
+            <Band image="s1" title="Ready for your glow?"><a href={href("services/#book")}>Book now</a></Band>
+          </>
+        )}
       </main>
 
-      <footer className="bg-ink pb-24 pt-6 text-sm text-white/80 md:pb-6">
-        <div className="wrap flex flex-wrap justify-between gap-3">
-          <p>{PLACE.name}, {PLACE.tagline}</p>
-          <p>Website by <a className="font-bold text-gold underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+      <footer className="bg-ink pb-24 pt-8 text-sm text-white/80 md:pb-8">
+        <div className="wrap grid gap-6 md:grid-cols-3">
+          <div>
+            <p className="font-display text-2xl font-bold text-white">{PLACE.name}</p>
+            <p>{PLACE.tagline}</p>
+            <p className="mt-2">{PLACE.hoursText}</p>
+          </div>
+          <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="hover:underline">{label}</a>)}
+          </nav>
+          <p className="md:text-right">Website by <a className="font-bold text-gold underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
         </div>
       </footer>
 
       <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
         {PLACE.phone && <a className="btn flex-1" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>}
         <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
-        <a className="btn btn-solid flex-1" href="#book">{lines.length ? `Book, Rs ${total.price}` : "Book"}</a>
+        <a className="btn btn-solid flex-1" href={page === "main" ? "#book" : href("services/#book")}>{lines.length ? `Book, Rs ${total.price}` : "Book"}</a>
       </nav>
     </>
   );
