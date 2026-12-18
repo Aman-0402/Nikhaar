@@ -3,7 +3,7 @@ import { Check, Clock, MapPin, MessageCircle, Phone, Plus, Sparkles } from "luci
 import { bookingMessage, chosenServices, duration, totals, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
-import { Band, Faq, Steps } from "./sections";
+import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { wants3D } from "./wants3d";
 
@@ -14,8 +14,8 @@ type Service = { name: string; price: number; mins: number };
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
-const NAV = [["Home", ""], ["Services", "services/"], ["About", "about/"], ["Contact", "contact/"]] as const;
-const current = { home: "", main: "services/", about: "about/", contact: "contact/" }[page];
+const NAV = [["Home", ""], ["Services", "services/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
+const current = { home: "", main: "services/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
 const send = (text: string) => window.open(whatsappUrl(PLACE.phone, text), "_blank", "noopener");
 
 export default function App() {
@@ -46,7 +46,6 @@ export default function App() {
 
   return (
     <>
-      <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. Name, address, services and prices are placeholders.</p>
 
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
@@ -56,6 +55,9 @@ export default function App() {
           </nav>
           <a className="btn btn-solid" href={page === "main" ? "#book" : href("services/#book")}>Book{lines.length > 0 && ` (${lines.length})`}</a>
         </div>
+        <nav aria-label="Pages (phone)" className="wrap flex gap-5 overflow-x-auto pb-2 text-sm font-bold whitespace-nowrap md:hidden">
+          {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
+        </nav>
       </header>
 
       <main>
@@ -187,14 +189,18 @@ export default function App() {
             <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
               <div data-reveal>
                 <h2 className="title">Care that fits your day</h2>
-                <p className="mt-4 text-lg text-muted">
-                  Nikhaar is a sample salon. Replace this with the owner's story: who works here, how long, and what clients love.
-                </p>
-                <p className="mt-3 text-lg text-muted">Everything on this page is placeholder text and stock photography.</p>
+                <p className="mt-4 text-lg text-muted">Nikhaar is a neighbourhood salon where every visit starts with a short chat about what you want. Our stylists keep each service unhurried, use trusted products and keep the space clean and calm. Come for a quick clean up or a full bridal week. We will plan it with you.</p>
               </div>
               <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-3xl" />
             </section>
-        <Faq items={[["Do I pay online?","No. You pay at the salon after your visit."],["Is my slot fixed once I send?","It is a request. It is fixed when the salon confirms on WhatsApp."],["Can I change the services later?","Yes. Reply on the same WhatsApp chat."],["Are these real prices?","No. This is a sample website with placeholder prices."]]} />
+        <Faq items={[["Do I pay online?","No. You pay at the salon after your visit."],["Is my slot fixed once I send?","It is a request. It is fixed when the salon confirms on WhatsApp."],["Can I change the services later?","Yes. Reply on the same WhatsApp chat."],["Will the price change?","Prices are for standard services. The salon confirms the final price when you book."]]} />
+          </>
+        )}
+
+        {page === "gallery" && (
+          <>
+            <Head title="Gallery" text="A look around." image="s6" />
+            <Gallery names={["hero","bridal1","bridal2","bridal3","hair","hands","skin","s1","s2","s3","s4","s5","s6"]} />
           </>
         )}
 
