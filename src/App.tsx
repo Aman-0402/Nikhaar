@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type FormEvent } from "react";
-import { Check, Clock, MapPin, MessageCircle, Phone, Plus, Sparkles } from "lucide-react";
+import { Check, Clock, MessageCircle, Phone, Plus, Sparkles } from "lucide-react";
 import { bookingMessage, chosenServices, duration, totals, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
@@ -8,13 +8,13 @@ import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { GlowQuiz, STATS, WORDS } from "./extras";
 import { wants3D } from "./wants3d";
+import { ContactCards, ServiceCards } from "./cards";
 
 // Three.js is a separate file that only the visitors who get the 3D hero download.
 const Hero3D = lazy(() => import("./Hero3D"));
 
 type Service = { name: string; price: number; mins: number };
 
-const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const NAV = [["Home", ""], ["Services", "services/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "services/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
@@ -38,7 +38,7 @@ export default function App() {
 
 
   const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
-    <section className="hero-photo flex min-h-[34svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_22%,color-mix(in_oklab,var(--color-page)_75%,transparent)_65%,transparent)]">
+    <section className="hero-photo flex min-h-[34svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_22%,color-mix(in_oklab,var(--color-page)_75%,transparent)_65%,transparent)] max-md:[--shade:color-mix(in_oklab,var(--color-page)_84%,transparent)]">
       <img src={photo(image)} alt="" fetchPriority="high" />
       <div className="wrap relative">
         <h1 className="font-display text-5xl font-bold leading-tight text-balance md:text-7xl"><Words text={title} /></h1>
@@ -93,18 +93,7 @@ export default function App() {
                 <h2 className="title" data-reveal>What we do</h2>
                 <a className="btn" href={href("services/")}>All services</a>
               </div>
-              <ul className="mt-6 grid gap-5 md:grid-cols-3">
-                {PLACE.services.map((g) => (
-                  <li key={g.section} data-reveal data-tilt className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
-                    <Pic name={g.section === "Hair" ? "hair" : g.section === "Skin" ? "skin" : "hands"} alt="" className="zoom aspect-[4/3]" />
-                    <div className="p-5">
-                      <h3 className="font-display text-2xl font-bold text-plum">{g.section}</h3>
-                      <p className="mt-1 text-muted">{g.items.length} services, from Rs {Math.min(...g.items.map((i) => i.price))}</p>
-                      <a className="mt-3 inline-block font-bold underline" href={href("services/")}>See prices</a>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <ServiceCards />
             </section>
 
         <Stats items={STATS} />
@@ -121,7 +110,7 @@ export default function App() {
             <Head title="Services and prices" text="Pick what you want. Price and time add up as you go." image="s2" />
         <section className="wrap grid items-start gap-10 py-12 lg:grid-cols-[3fr_2fr]">
           <div>
-            <h2 className="title" data-reveal>Services and prices</h2>
+            <h2 className="title" data-reveal>Pick your services</h2>
             {PLACE.services.map((group) => (
               <div key={group.section} className="mt-8" data-reveal="left">
                 <Pic name={group.section === "Hair" ? "hair" : group.section === "Skin" ? "skin" : "hands"} alt="" className="zoom mb-4 aspect-[21/7] rounded-3xl" />
@@ -202,7 +191,9 @@ export default function App() {
               </div>
               <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-3xl" />
             </section>
+        <Steps title="What a visit is like" steps={[["We talk first","Every visit starts with a short chat about what you want."],["We take our time","Each service is unhurried, in a clean and calm space."],["You pay after","Pay at the salon once your visit is done."]]} />
         <Faq items={[["Do I pay online?","No. You pay at the salon after your visit."],["Is my slot fixed once I send?","It is a request. It is fixed when the salon confirms on WhatsApp."],["Can I change the services later?","Yes. Reply on the same WhatsApp chat."],["Will the price change?","Prices are for standard services. The salon confirms the final price when you book."]]} />
+            <Band image="s1" title="Ready for your glow?"><a href={href("services/#book")}>Book a visit</a></Band>
           </>
         )}
 
@@ -216,22 +207,7 @@ export default function App() {
         {page === "contact" && (
           <>
             <Head title="Contact" text="Find the salon or ask a question on WhatsApp." image="s5" />
-            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Hours</h2>
-                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
-              </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Address</h2>
-                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
-                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
-              </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Ask us</h2>
-                <p className="mt-2 text-lg text-muted">Questions, bridal trials or group bookings.</p>
-                <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
-              </div>
-            </section>
+            <ContactCards />
             <Band image="s1" title="Ready for your glow?"><a href={href("services/#book")}>Book now</a></Band>
           </>
         )}

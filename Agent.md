@@ -54,6 +54,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/logic.js` | chosen services, totals, booking message. Tested in `test/`. |
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
+| `src/cards.tsx` | Home service cards that turn over, and the Contact cards |
 | `src/sections.tsx` | How-it-works steps, questions and closing band |
 | `src/Loader.tsx`, `src/loader3d.ts` | 4-second 3D mirror intro, once per visit |
 | `src/Hero3D.tsx`, `src/wants3d.ts` | 3D object in the hero, loaded on demand |
@@ -71,6 +72,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Page pass. Home service cards turn over to show prices (`src/cards.tsx`); step boxes have a thin full border; About gained "What a visit is like" and a closing band; Contact is three cards with an open-now line and ready-made WhatsApp questions; Gallery shows two columns on phones; long page titles now wrap on phones instead of being cut off; Services no longer repeats its heading.
 - 2026-12-19: Home hero: the mirror now shows a face, with a pearl rim and a moving glint, instead of flat grey glass. On phones the words sit on a plain wash with a round framed face below them.
 - 2026-12-19: 3D intro (`src/Loader.tsx`, `src/loader3d.ts`): a hand mirror turns round, the fog is wiped off to show the name, and the page opens through the glass. About 4 seconds, once per visit, with a Skip button; off with reduced motion or without WebGL2. `?intro` replays it. Phones get it too, so they now download Three.js on the first visit.
 - 2026-12-19: word strip on Home: second row words were invisible (only dots showed); they now have an outline.
