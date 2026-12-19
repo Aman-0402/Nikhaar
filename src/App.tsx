@@ -66,7 +66,7 @@ export default function App() {
       <main>
         {page === "home" && (
           <>
-      <section className="hero-photo flex min-h-[78svh] items-center py-14 [--shade:linear-gradient(90deg,var(--color-page)_20%,color-mix(in_oklab,var(--color-page)_72%,transparent)_60%,transparent)]">
+      <section className="hero-photo flex min-h-[78svh] items-center py-14 [--shade:linear-gradient(90deg,var(--color-page)_20%,color-mix(in_oklab,var(--color-page)_72%,transparent)_60%,transparent)] max-md:items-start max-md:pt-8 max-md:pb-10 max-md:[--shade:linear-gradient(180deg,color-mix(in_oklab,var(--color-page)_95%,transparent)_66%,transparent_96%)]">
         <img src={photo("hero")} alt="" fetchPriority="high" />
         {show3D && <Suspense fallback={null}><Hero3D /></Suspense>}
         <div className="wrap relative">
@@ -81,6 +81,8 @@ export default function App() {
             <a className="btn" href={href("services/#bridal")}>Bridal packages</a>
           </div>
         </div>
+        {/* Phones get no 3D mirror here, so the face sits in a flat one. */}
+        <div className="phone-mirror md:hidden"><img src={photo("skin")} alt="A woman putting cream on her cheek" /></div>
         </div>
       </section>
 

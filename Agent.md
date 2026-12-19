@@ -71,6 +71,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Home hero: the mirror now shows a face, with a pearl rim and a moving glint, instead of flat grey glass. On phones the words sit on a plain wash with a round framed face below them.
 - 2026-12-19: 3D intro (`src/Loader.tsx`, `src/loader3d.ts`): a hand mirror turns round, the fog is wiped off to show the name, and the page opens through the glass. About 4 seconds, once per visit, with a Skip button; off with reduced motion or without WebGL2. `?intro` replays it. Phones get it too, so they now download Three.js on the first visit.
 - 2026-12-19: word strip on Home: second row words were invisible (only dots showed); they now have an outline.
 - 2026-12-18: added README.md (what the site is, live link, pages).
