@@ -55,6 +55,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
 | `src/sections.tsx` | How-it-works steps, questions and closing band |
+| `src/Loader.tsx`, `src/loader3d.ts` | 4-second 3D mirror intro, once per visit |
 | `src/Hero3D.tsx`, `src/wants3d.ts` | 3D object in the hero, loaded on demand |
 | `src/index.css` | Theme colours, fonts, buttons |
 | `public/photos/` | bridal1, bridal2, bridal3, hair, hands, hero, s1, s2, s3, s4, s5, s6, skin (webp) |
@@ -70,6 +71,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: 3D intro (`src/Loader.tsx`, `src/loader3d.ts`): a hand mirror turns round, the fog is wiped off to show the name, and the page opens through the glass. About 4 seconds, once per visit, with a Skip button; off with reduced motion or without WebGL2. `?intro` replays it. Phones get it too, so they now download Three.js on the first visit.
 - 2026-12-19: word strip on Home: second row words were invisible (only dots showed); they now have an outline.
 - 2026-12-18: added README.md (what the site is, live link, pages).
 - First version of the salon demo: features above, tests, GitHub Pages deploy.
