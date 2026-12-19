@@ -99,4 +99,6 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - Real business name, phone number, address and prices from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones.
-- Accessibility audit, speed budget and uptime monitoring have not been done.
+- Accessibility: checked 2026-12-20, five pages at 320 to 2560px, no automated (axe) errors. Not checked with a screen reader or on a real phone.
+- Speed on phones: Lighthouse 63 to 73 with the 3D intro, 96 to 99 with it blocked (Home and Contact, 2026-12-20). The intro is the cost.
+- Speed budget and uptime monitoring are not set up.
