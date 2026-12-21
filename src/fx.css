@@ -176,6 +176,10 @@ p, li { text-wrap: pretty; }
 .flip-in.turned { transform: rotateY(180deg); }
 .flip-face { grid-area: 1 / 1; display: flex; flex-direction: column; overflow: hidden; border-radius: 1.5rem; border: 1px solid var(--color-line); background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip-back { transform: rotateY(180deg); }
+/* iPhone Safari can ignore backface-visibility and paint the hidden side mirrored, so the side that is away is also hidden, halfway through the turn. */
+.flip-face { transition: visibility 0s linear 0.11s; }
+.flip-back, .flip-in.turned .flip-face:not(.flip-back) { visibility: hidden; }
+.flip-in.turned .flip-back { visibility: visible; }
 
 /* Ready-made questions on Contact. */
 .ask { display: flex; min-height: 2.75rem; align-items: center; gap: 0.6rem; border-radius: 0.75rem; border: 1px solid var(--color-line); padding: 0.5rem 0.9rem; font-weight: 700; transition: border-color 0.2s ease, background 0.2s ease; }
