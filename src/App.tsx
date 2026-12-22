@@ -6,8 +6,9 @@ import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { PhoneMenu } from "./PhoneMenu";
-import { Marquee, Stats, useFlair } from "./flair";
-import { GlowQuiz, STATS, WORDS } from "./extras";
+import { Marquee, useFlair } from "./flair";
+import { GlowQuiz, WORDS } from "./extras";
+import { Facts, Looks } from "./looks";
 import { wants3D } from "./wants3d";
 import { ContactCards, ServiceCards } from "./cards";
 
@@ -73,10 +74,10 @@ export default function App() {
         <div className="wrap relative">
         <div className="max-w-3xl">
           <p className="flex items-center gap-2 font-bold uppercase tracking-widest text-plum"><Sparkles size={18} aria-hidden />{PLACE.tagline}</p>
-          <h1 className="mt-4 font-display text-6xl font-bold leading-[0.95] text-balance md:text-8xl">
+          <h1 className="mt-4 font-display text-7xl font-bold leading-[0.92] text-balance md:text-9xl">
             <Words text="Your glow," /> <em className="text-plum"><Words text="your time." from={2} /></em>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-ink">Pick your services, see the price and time, and send your appointment on WhatsApp.</p>
+          <p className="mt-6 max-w-xl text-xl text-ink">Pick your services, see the price and time, and send your appointment on WhatsApp.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn-solid" href={href("services/")}>Choose services</a>
             <a className="btn" href={href("services/#bridal")}>Bridal packages</a>
@@ -87,7 +88,8 @@ export default function App() {
         </div>
       </section>
 
-            <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+            <Facts />
+            <div className="py-10"><PhotoStrip names={["braid", "s1", "polish", "s3", "mint", "s5", "nails", "s6"]} /></div>
 
             <section className="wrap py-14">
               <div className="flex flex-wrap items-end justify-between gap-3">
@@ -97,7 +99,7 @@ export default function App() {
               <ServiceCards />
             </section>
 
-        <Stats items={STATS} />
+        <Looks />
         <GlowQuiz />
         <Marquee words={WORDS} />
 
@@ -114,7 +116,7 @@ export default function App() {
             <h2 className="title" data-reveal>Pick your services</h2>
             {PLACE.services.map((group) => (
               <div key={group.section} className="mt-8" data-reveal="left">
-                <Pic name={group.section === "Hair" ? "hair" : group.section === "Skin" ? "skin" : "hands"} alt="" className="zoom mb-4 aspect-[21/7] rounded-3xl" />
+                <Pic name={group.section === "Hair" ? "braid" : group.section === "Skin" ? "skin" : "polish"} alt="" className="zoom mb-4 aspect-[21/7] rounded-3xl" />
                 <h3 className="border-b border-plum pb-2 font-display text-2xl font-bold text-plum">{group.section}</h3>
                 <ul>
                   {group.items.map((i) => {
@@ -167,7 +169,7 @@ export default function App() {
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {PLACE.bridal.map((p) => (
                 <article key={p.name} data-reveal data-tilt className="grid content-start gap-3 rounded-t-[4rem] rounded-b-3xl bg-white p-6 pt-6 text-ink">
-                  <Pic name={`bridal${PLACE.bridal.indexOf(p) + 1}`} alt="" className="zoom mx-auto aspect-square w-3/4 max-w-72 rounded-t-full rounded-b-2xl" />
+                  <Pic name={["bridal1", "bridal2", "henna"][PLACE.bridal.indexOf(p)]} alt="" className="zoom mx-auto aspect-square w-3/4 max-w-72 rounded-t-full rounded-b-2xl" />
                   <h3 className="font-display text-3xl font-bold">{p.name}</h3>
                   <p className="text-2xl font-extrabold text-plum">Rs {p.price.toLocaleString("en-IN")}</p>
                   <ul className="grid gap-2">
@@ -190,7 +192,7 @@ export default function App() {
                 <h2 className="title">Care that fits your day</h2>
                 <p className="mt-4 text-lg text-muted">Nikhaar is a neighbourhood salon where every visit starts with a short chat about what you want. Our stylists keep each service unhurried, use trusted products and keep the space clean and calm. Come for a quick clean up or a full bridal week. We will plan it with you.</p>
               </div>
-              <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-3xl" />
+              <Pic name="mehendi" alt="" className="zoom aspect-[4/5] max-h-[40rem] rounded-3xl" />
             </section>
         <Steps title="What a visit is like" steps={[["We talk first","Every visit starts with a short chat about what you want."],["We take our time","Each service is unhurried, in a clean and calm space."],["You pay after","Pay at the salon once your visit is done."]]} />
         <Faq items={[["Do I pay online?","No. You pay at the salon after your visit."],["Is my slot fixed once I send?","It is a request. It is fixed when the salon confirms on WhatsApp."],["Can I change the services later?","Yes. Reply on the same WhatsApp chat."],["Will the price change?","Prices are for standard services. The salon confirms the final price when you book."]]} />
@@ -201,7 +203,7 @@ export default function App() {
         {page === "gallery" && (
           <>
             <Head title="Gallery" text="A look around." image="s6" />
-            <Gallery names={["hero","bridal1","bridal2","bridal3","hair","hands","skin","s1","s2","s3","s4","s5","s6"]} />
+            <Gallery names={["hero","mehendi","braid","bridal1","polish","skin","henna","s1","nails","bridal2","hair","mint","s3","hands","bridal3","s2","s4","s5","s6"]} />
           </>
         )}
 

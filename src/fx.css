@@ -184,3 +184,30 @@ p, li { text-wrap: pretty; }
 /* Ready-made questions on Contact. */
 .ask { display: flex; min-height: 2.75rem; align-items: center; gap: 0.6rem; border-radius: 0.75rem; border: 1px solid var(--color-line); padding: 0.5rem 0.9rem; font-weight: 700; transition: border-color 0.2s ease, background 0.2s ease; }
 .ask:hover { border-color: var(--color-plum); background: color-mix(in oklab, var(--color-plum) 6%, transparent); }
+
+/* Facts strip under the hero. */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: -2.5rem; position: relative; z-index: 2; padding: 0; list-style: none; border-radius: 1.75rem; background: #fff; border: 1px solid var(--color-line); box-shadow: 0 1.5rem 3rem -1.5rem #56163a55; }
+.facts li { display: grid; align-content: start; gap: 0.3rem; padding: 1.5rem 1.6rem; border-left: 1px solid var(--color-line); }
+.facts li:first-child { border-left: 0; }
+.facts svg { color: var(--color-plum); }
+.facts b { font: 700 1.55rem/1.15 var(--font-display); }
+.facts span { color: var(--color-muted); font-size: 0.95rem; }
+@media (max-width: 63.99rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts li:nth-child(3) { border-left: 0; } .facts li:nth-child(n + 3) { border-top: 1px solid var(--color-line); } }
+@media (max-width: 29.99rem) { .facts { margin-top: -1.5rem; } .facts li { padding: 1rem; } .facts b { font-size: 1.2rem; } .facts span { font-size: 0.85rem; } }
+
+/* Photo bento: "Looks we love". */
+.looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 15rem; gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.looks li { min-width: 0; }
+.looks li:nth-child(1) { grid-row: span 2; }
+.looks li:nth-child(2) { grid-column: span 2; }
+.looks a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 1.5rem; background: var(--color-line); }
+.looks img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s ease; }
+.looks a:hover img { scale: 1.06; }
+.looks a::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #2a0d22cc); }
+.looks span { position: absolute; z-index: 1; inset: auto 1rem 0.9rem; color: #fff; font: 700 1.35rem/1.15 var(--font-display); }
+@media (max-width: 47.99rem) {
+  .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 11rem; gap: 0.6rem; }
+  .looks li:nth-child(2) { grid-column: auto; }
+  .looks li:nth-child(6) { grid-column: span 2; }
+  .looks span { font-size: 1.1rem; inset: auto 0.7rem 0.6rem; }
+}

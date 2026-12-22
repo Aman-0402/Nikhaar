@@ -56,10 +56,11 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
 | `src/cards.tsx` | Home service cards that turn over, and the Contact cards |
 | `src/sections.tsx` | How-it-works steps, questions and closing band |
-| `src/Loader.tsx`, `src/loader3d.ts` | 4-second 3D mirror intro, once per visit |
+| `src/Loader.tsx`, `src/intro.css` | The opening, once per visit: a woman is made ready in four steps (cleanse, style, colour, glow) drawn in SVG and CSS, about 4.7 s, starts at once and downloads nothing (no Three.js); Skip button; `?intro` replays it |
+| `src/looks.tsx` | Facts strip under the hero and the "Looks we love" photo bento (CSS `.facts`, `.looks` in `src/fx.css`) |
 | `src/Hero3D.tsx`, `src/wants3d.ts` | 3D object in the hero, loaded on demand |
 | `src/index.css` | Theme colours, fonts, buttons |
-| `public/photos/` | bridal1, bridal2, bridal3, hair, hands, hero, s1, s2, s3, s4, s5, s6, skin (webp) |
+| `public/photos/` | bridal1-3, hair, hands, hero, s1-s6, skin, plus henna, polish, nails, mint, braid, mehendi (webp) |
 | `PHOTOS.md` | Source and licence of every photo |
 | `vite.config.ts` | Base path `/Nikhaar/` and the Content Security Policy added at build |
 | `.github/workflows/pages.yml` | Test, type check, build and deploy on every push |
@@ -72,6 +73,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-22: redesign. New instant opening (the 3D mirror and its Three.js download are gone from the loader; the hero still has its 3D mirror on wide screens), bigger type (root size 106%) and a larger hero title, a facts strip under the hero (replaces the counters), a "Looks we love" photo bento with six stand-in photos (new CC0 mehendi, bridal hand, manicure, nail and braid photos; credits in `PHOTOS.md`), photo-led service groups, mehendi on the bridal card and About, and a longer gallery.
 - 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - Phone fix: the turning service cards on Home showed mirrored price lists on iPhone Safari; the side that is away is now hidden as well (`src/fx.css`).
 - 2026-12-22: Retina and other high-density screens: the 3D canvases were drawn too big (zoomed and pushed to the bottom right, loading screen included). They now fit their boxes.

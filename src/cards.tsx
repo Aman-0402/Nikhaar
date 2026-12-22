@@ -5,7 +5,7 @@ import { duration, whatsappUrl } from "./logic.js";
 import { href } from "./nav";
 import { PLACE } from "./site";
 
-const PHOTO: Record<string, string> = { Hair: "hair", Skin: "skin", "Hands and feet": "hands" };
+const PHOTO: Record<string, string> = { Hair: "braid", Skin: "skin", "Hands and feet": "polish" };
 
 /** The three service groups as cards that turn over to show their prices. The hidden side cannot be focused or read. */
 export function ServiceCards() {
