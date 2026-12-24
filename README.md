@@ -4,6 +4,7 @@ A frontend-only sample website for salons and beauty parlours, shown to business
 
 - **Live:** https://aman-0402.github.io/Nikhaar/
 - **Part of:** the freelance portfolio at https://aman-0402.github.io/freelancer/ (Work page)
+- **Want a site like this?** Pick the features and send them on WhatsApp: https://aman-0402.github.io/freelancer/work/nikhaar/start/
 
 > This is a demo. Names, prices, phone numbers and reviews are made up.
 
