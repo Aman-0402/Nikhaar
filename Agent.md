@@ -112,3 +112,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Accessibility: checked 2026-12-20, five pages at 320 to 2560px, no automated (axe) errors. Not checked with a screen reader or on a real phone.
 - Speed on phones: the 3D intro cost 63 to 73 on Lighthouse, so phones now get the flat version.
 - Speed budget and uptime monitoring are not set up.
+
+## Copyright header
+
+Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
